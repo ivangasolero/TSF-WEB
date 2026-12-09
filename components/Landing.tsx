@@ -111,7 +111,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
           <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a><button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button></div>
           <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>En vivo</strong><span>práctica y acompañamiento</span></div><div><strong>Tecnología</strong><span>herramientas aplicadas</span></div></div>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-globe"><div className="globe-latitudes"/><div className="globe-continents">TSF</div></div><div className="market-bars">{[42,78,55,110,68,138,92,160,116,82,128].map((h,i)=><i key={i} style={{height:h+"px"}} />)}</div><div className="hero-signal"/></div>
+        <div className="hero-art"><img className="hero-original-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div>
         <div className="hero-bottom"><span>01 / FORMACIÓN CON MÉTODO</span><span>ARGENTINA · FORMACIÓN ONLINE</span></div>
       </section>
 
@@ -147,7 +147,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
       </section>
 
       <section className="technology-section section-wrap">
-        <div className="tech-visual"><div className="tech-ring">TSF<span>LAB</span></div><div className="tech-caption">RESEARCH · SYSTEMS · TOOLS</div></div>
+        <div className="tech-visual"><img className="tech-original-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /><div className="tech-caption">RESEARCH · SYSTEMS · TOOLS</div></div>
         <div className="tech-copy"><div className="section-kicker">06 — INNOVACIÓN Y TECNOLOGÍA</div><h2>La tecnología como parte del <em>proceso formativo.</em></h2><p>Integramos recursos tecnológicos para acompañar el análisis y la planificación operativa. El ecosistema TSF incluye indicadores, herramientas de gestión, asistentes basados en inteligencia artificial y exploración de sistemas automatizados.</p><p>La tecnología no reemplaza el criterio del operador: lo complementa y permite trabajar con procesos más ordenados.</p></div>
       </section>
 
