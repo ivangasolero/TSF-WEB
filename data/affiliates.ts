@@ -11,7 +11,8 @@ export const affiliates: Record<string, Affiliate> = {
   rodrigo: { slug: "rodrigo", name: "Rodrigo Pérez", whatsapp: "5491128510728", active: true },
   lautaro: { slug: "lautaro", name: "Lautaro Oviedo TSF", whatsapp: "5491135147043", active: true },
   "maria-laura": { slug: "maria-laura", name: "María Laura Gil", whatsapp: "5492617074331", active: true },
-  leandro: { slug: "leandro", name: "Leandro Louro", whatsapp: "5491123042267", active: true }
+  leandro: { slug: "leandro", name: "Leandro Louro", whatsapp: "5491123042267", active: true },
+  ivan: { slug: "ivan", name: "Iván Silvero", whatsapp: "5491135719765", active: true }
 };
 
 export const defaultWhatsApp = "";
