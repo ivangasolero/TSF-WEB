@@ -26,6 +26,6 @@ export function getAffiliate(slug?: string): Affiliate | null {
 
 export function whatsappUrl(phone: string, message: string) {
   const clean = phone.replace(/\D/g, "");
-  const base = clean ? \`https://wa.me/\${clean}\` : "https://wa.me/";
-  return \`\${base}?text=\${encodeURIComponent(message)}\`;
+  const base = clean ? "https://wa.me/" + clean : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(message);
 }
