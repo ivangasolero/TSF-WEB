@@ -98,18 +98,18 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
         <a className="brand" href="/" aria-label="Trading Sin Fronteras">
           <img className="brand-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" />
         </a>
-        <nav><a href="#modelo">Modelo formativo</a><a href="#metodologia">Metodología</a><a href="#admision">Admisiones</a></nav>
+        <nav><a href="#modelo">Modelo formativo</a><a href="#metodologia">Plan de estudios</a><a href="#certificacion">Certificación</a><a href="#admision">Admisiones</a></nav>
         <button className="button button-small" onClick={() => contact("header")}>Solicitar información <span>↗</span></button>
       </header>
 
       <section className="hero">
         <div className="hero-grid" />
         <div className="hero-content">
-          <div className="eyebrow"><span className="live-dot" /> FORMACIÓN · TECNOLOGÍA · MERCADOS</div>
-          <h1>Formación para comprender los mercados. <em>Preparación para operar con criterio.</em></h1>
-          <p className="hero-lead">Un modelo de formación progresivo que integra conocimiento técnico, práctica, gestión del riesgo y tecnología aplicada a los mercados financieros.</p>
+          <div className="eyebrow"><span className="live-dot" /> TRADING SIN FRONTERAS · INSTITUCIÓN EDUCATIVA PRIVADA</div>
+          <h1>Centro de Formación de <em>Operadores de Mercado.</em></h1>
+          <p className="hero-lead">Formamos a la próxima generación de operadores mediante un programa educativo especializado en mercados financieros, con formación por fases, evaluaciones y tecnología aplicada.</p>
           <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a><button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button></div>
-          <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>En vivo</strong><span>práctica y acompañamiento</span></div><div><strong>Tecnología</strong><span>herramientas aplicadas</span></div></div>
+          <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>Evaluaciones</strong><span>progresión académica</span></div><div><strong>Certificación privada</strong><span>según requisitos formativos</span></div></div>
         </div>
         
         <div className="hero-bottom"><span>01 / FORMACIÓN CON MÉTODO</span><span>ARGENTINA · FORMACIÓN ONLINE</span></div>
@@ -117,7 +117,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
 
       <section className="intro section-wrap">
         <div className="section-kicker">01 — LA INSTITUCIÓN</div>
-        <div className="intro-copy"><h2>El mercado exige más que información. <em>Exige preparación.</em></h2><p>Trading Sin Fronteras es un centro de formación orientado al desarrollo de operadores de mercado. Nuestra propuesta combina contenidos estructurados, acompañamiento humano, práctica guiada y recursos tecnológicos para que cada alumno construya un proceso de aprendizaje sólido y progresivo.</p><p>No buscamos transmitir fórmulas mágicas ni prometer resultados. Buscamos desarrollar conocimientos, criterio, disciplina y herramientas para comprender mejor los mercados y tomar decisiones responsables.</p></div>
+        <div className="intro-copy"><h2>Una institución especializada. <em>Una formación con propósito.</em></h2><p>Trading Sin Fronteras es un centro privado de formación especializado en el desarrollo de operadores de mercados financieros. Nuestra propuesta combina contenidos estructurados, acompañamiento humano, práctica guiada y recursos tecnológicos para que cada alumno construya un proceso de aprendizaje sólido y progresivo.</p><p>No buscamos transmitir fórmulas mágicas ni prometer resultados. Buscamos desarrollar conocimientos, criterio, disciplina y herramientas para comprender mejor los mercados y tomar decisiones responsables.</p></div>
       </section>
 
       <section className="video-section section-wrap">
@@ -128,8 +128,8 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
       <section className="model-section" id="modelo">
         <div className="section-wrap">
           <div className="section-kicker">03 — MODELO ACADÉMICO</div>
-          <div className="model-heading"><h2>Un recorrido formativo.<br/><em>Tres etapas de desarrollo.</em></h2><p>Un camino organizado para avanzar desde los fundamentos hasta el análisis, la ejecución y la comprensión de sistemas aplicados al mercado.</p></div>
-          <div className="stage-list">{stages.map((stage) => <article className="stage" key={stage.number}><div className="stage-number">{stage.number}</div><div><h3>{stage.title}</h3><p>{stage.text}</p></div><span className="stage-arrow">↗</span></article>)}</div>
+          <div className="model-heading"><h2>Trayectoria académica.<br/><em>Tres fases de formación.</em></h2><p>Un camino organizado para avanzar desde los fundamentos hasta el análisis, la ejecución y la comprensión de sistemas aplicados al mercado.</p></div>
+          <div className="stage-list">{stages.map((stage) => <article className="stage" key={stage.number}><div className="stage-number">FASE {stage.number}</div><div><h3>{stage.title}</h3><p>{stage.text}</p></div><span className="stage-arrow">↗</span></article>)}</div>
         </div>
       </section>
 
@@ -151,10 +151,10 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
         <div className="tech-copy"><div className="section-kicker">06 — INNOVACIÓN Y TECNOLOGÍA</div><h2>La tecnología como parte del <em>proceso formativo.</em></h2><p>Integramos recursos tecnológicos para acompañar el análisis y la planificación operativa. El ecosistema TSF incluye indicadores, herramientas de gestión, asistentes basados en inteligencia artificial y exploración de sistemas automatizados.</p><p>La tecnología no reemplaza el criterio del operador: lo complementa y permite trabajar con procesos más ordenados.</p></div>
       </section>
 
-      <section className="admission-section" id="admision">
+      <section className="section-wrap institutional-section" id="certificacion"><div className="section-kicker">07 — EVALUACIÓN Y CERTIFICACIÓN</div><div className="institutional-grid"><div><h2>El conocimiento se construye.<br/><em>Las competencias se evalúan.</em></h2><p>La trayectoria formativa contempla evaluaciones y requisitos de avance. La certificación privada TSF reconoce la formación completada conforme a los requisitos correspondientes.</p><p className="credential-note">Certificación institucional privada. No constituye un título universitario, una acreditación oficial ni una habilitación profesional.</p></div><div className="credential-panel"><img src="/tsf-logo.svg" alt="Trading Sin Fronteras"/><small>TRADING SIN FRONTERAS</small><h3>Certificación privada de formación</h3><p>Evaluación · Progresión · Reconocimiento institucional</p></div></div></section><section className="experience-section"><div className="section-wrap experience-grid"><div><div className="section-kicker">08 — DIRECCIÓN INSTITUCIONAL</div><h2>Formación con <em>dirección y acompañamiento.</em></h2><p>Un equipo orientado al desarrollo educativo, operativo y tecnológico de nuestros alumnos.</p></div><div className="experience-items"><div><b>01</b><span><strong>Rodrigo Pérez</strong><small>Fundador · Dirección ejecutiva</small></span></div><div><b>02</b><span><strong>Iván Silvero</strong><small>Fundador · Dirección operativa y desarrollo tecnológico</small></span></div><div><b>03</b><span><strong>Equipo de mentores</strong><small>Acompañamiento y formación especializada</small></span></div></div></div></section><section className="admission-section" id="admision">
         <div className="admission-glow" />
         <div className="section-wrap admission-content">
-          <div className="section-kicker">07 — ADMISIONES</div>
+          <div className="section-kicker">09 — ADMISIONES</div>
           <div className="admission-label">CONVOCATORIA · CONSULTAS ABIERTAS</div>
           <h2>Tu próximo paso en los mercados <em>comienza con formación.</em></h2>
           <p>Conocé los programas, las modalidades de cursada y los requisitos de ingreso. Nuestro equipo puede orientarte para identificar el recorrido formativo adecuado según tu experiencia y objetivos de aprendizaje.</p>
@@ -165,11 +165,11 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
       </section>
 
       <section className="faq-section section-wrap">
-        <div className="section-kicker">08 — INFORMACIÓN</div><h2>Preguntas <em>frecuentes.</em></h2>
-        <div className="faq-list"><details><summary>¿Necesito experiencia previa?</summary><p>La propuesta contempla contenidos introductorios y recorridos progresivos. Consultanos para conocer qué programa se ajusta mejor a tu punto de partida.</p></details><details><summary>¿La formación es online?</summary><p>La propuesta se desarrolla en modalidad online e integra recursos de estudio, encuentros en vivo y espacios de acompañamiento según el programa.</p></details><details><summary>¿Se garantizan resultados operativos?</summary><p>No. La formación brinda conocimientos y herramientas, pero no garantiza resultados económicos. Los mercados financieros implican riesgos y cada persona es responsable de sus decisiones.</p></details><details><summary>¿Cómo puedo conocer los requisitos y valores?</summary><p>Solicitá información por WhatsApp para recibir los detalles actualizados de programas, modalidades, requisitos y condiciones de admisión.</p></details></div>
+        <div className="section-kicker">10 — INFORMACIÓN</div><h2>Preguntas <em>frecuentes.</em></h2>
+        <div className="faq-list"><details><summary>¿Necesito experiencia previa?</summary><p>La propuesta contempla contenidos introductorios y recorridos progresivos. Consultanos para conocer qué programa se ajusta mejor a tu punto de partida.</p></details><details><summary>¿La formación es online?</summary><p>La propuesta se desarrolla en modalidad online e integra recursos de estudio, encuentros en vivo y espacios de acompañamiento según el programa.</p></details><details><summary>¿Qué tipo de certificación se emite?</summary><p>TSF emite certificaciones privadas de formación sujetas a los requisitos correspondientes. No son títulos oficiales ni habilitaciones profesionales.</p></details><details><summary>¿Se garantizan resultados operativos?</summary><p>No. La formación brinda conocimientos y herramientas, pero no garantiza resultados económicos. Los mercados financieros implican riesgos y cada persona es responsable de sus decisiones.</p></details><details><summary>¿Cómo puedo conocer los requisitos y valores?</summary><p>Solicitá información por WhatsApp para recibir los detalles actualizados de programas, modalidades, requisitos y condiciones de admisión.</p></details></div>
       </section>
 
-      <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div><p>Formación, criterio y tecnología aplicada a los mercados financieros.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Trading Sin Fronteras. Todos los derechos reservados.</span><span>La formación no constituye asesoramiento financiero ni garantiza resultados.</span></div></footer>
+      <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div><p>Centro de Formación de Operadores de Mercado · Educación privada especializada.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Trading Sin Fronteras. Todos los derechos reservados.</span><span>La formación no constituye asesoramiento financiero ni garantiza resultados.</span></div></footer>
 
       <button className="floating-cta" onClick={() => contact("floating")}>Consultar por WhatsApp <span>↗</span></button>
     </main>
