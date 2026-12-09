@@ -31,3 +31,12 @@
 .hero-art>.hero-original-logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 32px #0007)}
 .tech-visual .tech-original-logo{display:block;position:relative;z-index:2;width:min(76%,320px);height:auto;object-fit:contain;margin-bottom:24px}
 @media(max-width:760px){.topbar .brand-logo{width:62px;height:62px}.hero-art{right:auto;width:min(82vw,360px);height:auto;position:relative;top:auto;transform:none;margin:24px auto 0}.tech-visual .tech-original-logo{width:min(72%,260px)}}
+
+/* Restore layered institutional hero, keep foreground mark at native scale. */
+.hero:before{background:linear-gradient(90deg,#030b14 0%,#030b14e0 36%,#030b1430 100%),url('/tsf-logo.svg') no-repeat 82% 52%/min(68vw,940px) auto;opacity:.27}
+.hero{background:radial-gradient(ellipse at 78% 44%,#0d4163 0%,#09243b 34%,#030b14 74%)}
+.hero-art{width:min(29vw,360px);right:12%;top:49%;aspect-ratio:1;height:auto}
+.hero-art>.hero-original-logo{width:100%;height:auto;filter:none;image-rendering:auto}
+.topbar .brand-logo{width:76px;height:76px;object-fit:contain}
+.tech-visual .tech-original-logo{width:min(65%,250px)}
+@media(max-width:760px){.hero:before{background-position: center,75% 75%;background-size:auto,650px auto;opacity:.22}.hero-art{width:min(65vw,270px);right:auto;top:auto;transform:none;margin:24px auto 0}.topbar .brand-logo{width:62px;height:62px}}
