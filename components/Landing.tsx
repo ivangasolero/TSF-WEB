@@ -96,8 +96,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
     <main>
       <header className="topbar">
         <a className="brand" href="/" aria-label="Trading Sin Fronteras">
-          <span className="brand-orbit"><span>TSF</span></span>
-          <span className="brand-copy"><strong>TRADING <i>SIN FRONTERAS</i></strong><small>CENTRO DE FORMACIÓN DE OPERADORES DE MERCADO</small></span>
+          <img className="brand-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" />
         </a>
         <nav><a href="#modelo">Modelo formativo</a><a href="#metodologia">Metodología</a><a href="#admision">Admisiones</a></nav>
         <button className="button button-small" onClick={() => contact("header")}>Solicitar información <span>↗</span></button>
@@ -112,7 +111,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
           <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a><button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button></div>
           <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>En vivo</strong><span>práctica y acompañamiento</span></div><div><strong>Tecnología</strong><span>herramientas aplicadas</span></div></div>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="world"><div className="world-lines" /><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="globe-core">TSF</div></div><div className="candle c1" /><div className="candle c2" /><div className="candle c3" /><div className="candle c4" /><div className="chart-line" /></div>
+        <div className="hero-art" aria-hidden="true"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-globe"><div className="globe-latitudes"/><div className="globe-continents">TSF</div></div><div className="market-bars">{[42,78,55,110,68,138,92,160,116,82,128].map((h,i)=><i key={i} style={{height:h+"px"}} />)}</div><div className="hero-signal"/></div>
         <div className="hero-bottom"><span>01 / FORMACIÓN CON MÉTODO</span><span>ARGENTINA · FORMACIÓN ONLINE</span></div>
       </section>
 
@@ -170,7 +169,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
         <div className="faq-list"><details><summary>¿Necesito experiencia previa?</summary><p>La propuesta contempla contenidos introductorios y recorridos progresivos. Consultanos para conocer qué programa se ajusta mejor a tu punto de partida.</p></details><details><summary>¿La formación es online?</summary><p>La propuesta se desarrolla en modalidad online e integra recursos de estudio, encuentros en vivo y espacios de acompañamiento según el programa.</p></details><details><summary>¿Se garantizan resultados operativos?</summary><p>No. La formación brinda conocimientos y herramientas, pero no garantiza resultados económicos. Los mercados financieros implican riesgos y cada persona es responsable de sus decisiones.</p></details><details><summary>¿Cómo puedo conocer los requisitos y valores?</summary><p>Solicitá información por WhatsApp para recibir los detalles actualizados de programas, modalidades, requisitos y condiciones de admisión.</p></details></div>
       </section>
 
-      <footer className="footer"><div className="footer-brand"><span className="brand-orbit"><span>TSF</span></span><div><strong>TRADING SIN FRONTERAS</strong><small>CENTRO DE FORMACIÓN DE OPERADORES DE MERCADO</small></div></div><p>Formación, criterio y tecnología aplicada a los mercados financieros.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Trading Sin Fronteras. Todos los derechos reservados.</span><span>La formación no constituye asesoramiento financiero ni garantiza resultados.</span></div></footer>
+      <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div><p>Formación, criterio y tecnología aplicada a los mercados financieros.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Trading Sin Fronteras. Todos los derechos reservados.</span><span>La formación no constituye asesoramiento financiero ni garantiza resultados.</span></div></footer>
 
       <button className="floating-cta" onClick={() => contact("floating")}>Consultar por WhatsApp <span>↗</span></button>
     </main>
