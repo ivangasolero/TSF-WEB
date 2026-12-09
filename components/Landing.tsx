@@ -111,7 +111,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
           <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a><button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button></div>
           <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>En vivo</strong><span>práctica y acompañamiento</span></div><div><strong>Tecnología</strong><span>herramientas aplicadas</span></div></div>
         </div>
-        <div className="hero-art"><img className="hero-original-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div>
+        
         <div className="hero-bottom"><span>01 / FORMACIÓN CON MÉTODO</span><span>ARGENTINA · FORMACIÓN ONLINE</span></div>
       </section>
 
