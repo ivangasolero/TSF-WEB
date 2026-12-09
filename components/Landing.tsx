@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { defaultWhatsApp, getAffiliate, whatsappUrl } from "@/data/affiliates";
+import { getAffiliate, whatsappUrl } from "@/data/affiliates";
 
 const videoId = "oAE2CpgxyWY";
 
-function VideoPlayer() {
+function VideoPlayer({ onContact, canContact }: { onContact: () => void; canContact: boolean }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<any>(null);
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
+  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -24,7 +25,7 @@ function VideoPlayer() {
           onReady: () => setReady(true),
           onStateChange: (event: any) => {
             if (event.data === 1) track("institutional_video_play");
-            if (event.data === 0) track("institutional_video_complete");
+            if (event.data === 0) { setEnded(true); setProgress(100); track("institutional_video_complete"); }
           }
         }
       });
@@ -64,6 +65,7 @@ function VideoPlayer() {
         <span>{Math.round(progress)}% visto</span>
       </div>
       <div className="progress-track"><div className="progress-fill" style={{ width: progress + "%" }} /></div>
+      {ended && canContact && <div className="video-admission" role="status"><p>¿Querés iniciar tu formación con nosotros?</p><button className="button" onClick={onContact}>Quiero recibir información de admisión por WhatsApp <span>↗</span></button></div>}
     </div>
   );
 }
@@ -84,22 +86,23 @@ const areas = [
 export default function Landing({ affiliateSlug }: { affiliateSlug: string | null }) {
   const affiliate = getAffiliate(affiliateSlug ?? undefined);
   const message = "Hola, quiero recibir información sobre los programas de formación de Trading Sin Fronteras.";
-  const phone = affiliate?.whatsapp || defaultWhatsApp;
+  const phone = affiliate?.whatsapp ?? "";
   const href = whatsappUrl(phone, affiliateSlug ? message + " Llegué a través del enlace de " + affiliateSlug + "." : message);
 
   function contact(source: string) {
+    if (!affiliate || !phone) return;
     track("whatsapp_cta_click", { affiliate: affiliateSlug ?? "directo", source });
     window.open(href, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <main>
+    <main id="inicio">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Trading Sin Fronteras">
+        <a className="brand" href="#inicio" aria-label="Trading Sin Fronteras">
           <img className="brand-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" />
         </a>
         <nav><a href="#modelo">Modelo formativo</a><a href="#metodologia">Plan de estudios</a><a href="#certificacion">Certificación</a><a href="#admision">Admisiones</a></nav>
-        <button className="button button-small" onClick={() => contact("header")}>Solicitar información <span>↗</span></button>
+        {affiliate && phone && <button className="button button-small" onClick={() => contact("header")}>Solicitar información <span>↗</span></button>}
       </header>
 
       <section className="hero">
@@ -108,7 +111,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
           <div className="eyebrow"><span className="live-dot" /> TRADING SIN FRONTERAS · INSTITUCIÓN EDUCATIVA PRIVADA</div>
           <h1>Centro de Formación de <em>Operadores de Mercado.</em></h1>
           <p className="hero-lead">Formamos a la próxima generación de operadores mediante un programa educativo especializado en mercados financieros, con formación por fases, evaluaciones y tecnología aplicada.</p>
-          <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a><button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button></div>
+          <div className="hero-actions"><a className="button" href="#modelo">Conocé nuestro modelo <span>↓</span></a>{affiliate && phone && <button className="button button-ghost" onClick={() => contact("hero")}>Consultar admisiones <span>↗</span></button>}</div>
           <div className="hero-proof"><div><strong>3 etapas</strong><span>de formación progresiva</span></div><div><strong>Evaluaciones</strong><span>progresión académica</span></div><div><strong>Certificación privada</strong><span>según requisitos formativos</span></div></div>
         </div>
         
@@ -122,7 +125,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
 
       <section className="video-section section-wrap">
         <div className="video-heading"><div><div className="section-kicker">02 — CONOCÉ TSF</div><h2>Una visión global. <em>Una formación sin fronteras.</em></h2></div><p>Conocé nuestra propuesta, nuestra metodología y la visión que impulsa a Trading Sin Fronteras.</p></div>
-        <VideoPlayer />
+        <VideoPlayer canContact={Boolean(affiliate && phone)} onContact={() => contact("video_complete")} />
       </section>
 
       <section className="model-section" id="modelo">
@@ -159,7 +162,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
           <h2>Tu próximo paso en los mercados <em>comienza con formación.</em></h2>
           <p>Conocé los programas, las modalidades de cursada y los requisitos de ingreso. Nuestro equipo puede orientarte para identificar el recorrido formativo adecuado según tu experiencia y objetivos de aprendizaje.</p>
           <div className="admission-details"><span><b>01</b> Consultá los programas</span><span><b>02</b> Conocé las modalidades</span><span><b>03</b> Iniciá tu admisión</span></div>
-          <button className="button button-light" onClick={() => contact("admission")}>Solicitar información de admisión <span>↗</span></button>
+          {affiliate && phone && <button className="button button-light" onClick={() => contact("admission")}>Solicitar información de admisión <span>↗</span></button>}
           <small className="admission-note">Las vacantes y fechas de incorporación se informan según cada convocatoria y la capacidad de acompañamiento disponible.</small>
         </div>
       </section>
@@ -171,7 +174,7 @@ export default function Landing({ affiliateSlug }: { affiliateSlug: string | nul
 
       <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/tsf-logo.svg" alt="Trading Sin Fronteras" /></div><p>Centro de Formación de Operadores de Mercado · Educación privada especializada.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Trading Sin Fronteras. Todos los derechos reservados.</span><span>La formación no constituye asesoramiento financiero ni garantiza resultados.</span></div></footer>
 
-      <button className="floating-cta" onClick={() => contact("floating")}>Consultar por WhatsApp <span>↗</span></button>
+      {affiliate && phone && <button className="floating-cta" onClick={() => contact("floating")}>Consultar por WhatsApp <span>↗</span></button>}
     </main>
   );
 }
