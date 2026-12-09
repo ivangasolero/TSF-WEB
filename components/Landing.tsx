@@ -15,17 +15,21 @@ function VideoPlayer({ onContact, canContact }: { onContact: () => void; canCont
 
   useEffect(() => {
     let cancelled = false;
+    let completed = false;
+    const finish = () => { if (cancelled || completed) return; completed = true; setEnded(true); setProgress(100); track("institutional_video_complete"); };
     const w = window as any;
     const create = () => {
-      if (cancelled || !mountRef.current || !w.YT?.Player) return;
-      playerRef.current = new w.YT.Player(mountRef.current, {
+      if (cancelled || playerRef.current || !mountRef.current || !w.YT?.Player) return;
+      const target = document.createElement("div");
+      mountRef.current.replaceChildren(target);
+      playerRef.current = new w.YT.Player(target, {
         videoId,
-        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
         events: {
           onReady: () => setReady(true),
           onStateChange: (event: any) => {
             if (event.data === 1) track("institutional_video_play");
-            if (event.data === 0) { setEnded(true); setProgress(100); track("institutional_video_complete"); }
+            if (event.data === 0) finish();
           }
         }
       });
@@ -48,18 +52,21 @@ function VideoPlayer({ onContact, canContact }: { onContact: () => void; canCont
       const player = playerRef.current;
       if (!player?.getDuration || !player?.getCurrentTime) return;
       const duration = player.getDuration();
-      if (duration > 0) setProgress(Math.min(100, (player.getCurrentTime() / duration) * 100));
+      const current = player.getCurrentTime();
+      if (player.getPlayerState?.() === 0 || (duration > 0 && current >= duration - 0.5)) finish();
+      if (!completed && duration > 0) setProgress(Math.min(100, current / duration * 100));
     }, 500);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
       try { playerRef.current?.destroy?.(); } catch {}
+      playerRef.current = null;
     };
   }, []);
 
   return (
     <div className="video-shell">
-      <div className="video-frame"><div ref={mountRef} id="tsf-youtube-player" /></div>
+      <div className="video-frame"><div ref={mountRef} id="tsf-youtube-player" style={{width:"100%",height:"100%"}} /></div>
       <div className="video-meta">
         <span>{ready ? "PRESENTACIÓN INSTITUCIONAL" : "VIDEO INSTITUCIONAL"}</span>
         <span>{Math.round(progress)}% visto</span>
