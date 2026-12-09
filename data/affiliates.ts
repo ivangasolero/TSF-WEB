@@ -5,11 +5,13 @@ export type Affiliate = {
   active: boolean;
 };
 
-// Completar los números en formato internacional, solo dígitos.
-// Ejemplo de formato: 54911XXXXXXXX. No agregar +, espacios ni guiones.
+// Números en formato internacional, solo dígitos.
 export const affiliates: Record<string, Affiliate> = {
-  ivan: { slug: "ivan", name: "Equipo TSF", whatsapp: "", active: true },
-  rodrigo: { slug: "rodrigo", name: "Equipo TSF", whatsapp: "", active: true }
+  milagros: { slug: "milagros", name: "Milagros TSF", whatsapp: "5491123143384", active: true },
+  rodrigo: { slug: "rodrigo", name: "Rodrigo Pérez", whatsapp: "5491128510728", active: true },
+  lautaro: { slug: "lautaro", name: "Lautaro Oviedo TSF", whatsapp: "5491135147043", active: true },
+  "maria-laura": { slug: "maria-laura", name: "María Laura Gil", whatsapp: "5492617074331", active: true },
+  leandro: { slug: "leandro", name: "Leandro Louro", whatsapp: "5491123042267", active: true }
 };
 
 export const defaultWhatsApp = "";
@@ -21,7 +23,7 @@ export function getAffiliate(slug?: string): Affiliate | null {
 }
 
 export function whatsappUrl(phone: string, message: string) {
-  const clean = phone.replace(/\D/g, "");
+  const clean = phone.replace(/\\D/g, "");
   const base = clean ? `https://wa.me/${clean}` : "https://wa.me/";
   return `${base}?text=${encodeURIComponent(message)}`;
 }
